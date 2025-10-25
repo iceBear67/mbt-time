@@ -1,0 +1,11 @@
+{
+    "targets": {
+        "js_ffi.mbt": ["js"],
+        "ffi.mbt": ["native"],
+        "c_test.mbt": ["native"],
+        "wasm_ffi.mbt": ["wasm-gc"]
+    },
+    "native-stub": [
+        "ffi.c"
+    ]
+}

@@ -1,0 +1,7 @@
+{
+    "files.associations": {
+        "flake.lock": "json",
+        "time.h": "c",
+        "moonbit.h": "c"
+    }
+}

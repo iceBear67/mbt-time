@@ -1,0 +1,9 @@
+{
+  "name": "iceBear67/time",
+  "version": "0.1.0",
+  "readme": "README.mbt.md",
+  "repository": "https://github.com/iceBear67/mbt-time",
+  "license": "Apache-2.0",
+  "keywords": ["date","time","js","native"],
+  "description": "A date-time library in MoonBit, including zone offsets and clocks that support JS and Native backend."
+}

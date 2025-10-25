@@ -1,0 +1,272 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "username/time"
+
+// Values
+
+// Errors
+
+// Types and methods
+type DateTimeFormatter
+fn DateTimeFormatter::basic_iso_date() -> Self
+fn DateTimeFormatter::format_instant(Self, Instant) -> String
+fn DateTimeFormatter::format_local_date(Self, LocalDate) -> String
+fn DateTimeFormatter::format_local_date_time(Self, LocalDateTime) -> String
+fn DateTimeFormatter::format_local_time(Self, LocalTime) -> String
+fn DateTimeFormatter::format_zoned_date_time(Self, ZonedDateTime) -> String
+fn DateTimeFormatter::iso_instant() -> Self
+fn DateTimeFormatter::iso_local_date() -> Self
+fn DateTimeFormatter::iso_local_date_time() -> Self
+fn DateTimeFormatter::iso_local_time() -> Self
+fn DateTimeFormatter::iso_zoned_date_time() -> Self
+fn DateTimeFormatter::new(String) -> Self
+fn DateTimeFormatter::parse_local_date(Self, String) -> LocalDate raise
+fn DateTimeFormatter::parse_local_date_time(Self, String) -> LocalDateTime raise
+fn DateTimeFormatter::parse_local_time(Self, String) -> LocalTime raise
+fn DateTimeFormatter::pattern(Self) -> String
+fn DateTimeFormatter::rfc_1123_date_time() -> Self
+
+type Duration
+fn Duration::abs(Self) -> Self
+fn Duration::compare(Self, Self) -> Int
+fn Duration::divided_by(Self, Int64) -> Self
+fn Duration::equals(Self, Self) -> Bool
+fn Duration::is_greater_than(Self, Self) -> Bool
+fn Duration::is_greater_than_or_equal_to(Self, Self) -> Bool
+fn Duration::is_less_than(Self, Self) -> Bool
+fn Duration::is_less_than_or_equal_to(Self, Self) -> Bool
+fn Duration::is_negative(Self) -> Bool
+fn Duration::is_positive(Self) -> Bool
+fn Duration::is_zero(Self) -> Bool
+fn Duration::minus(Self, Self) -> Self
+fn Duration::multiplied_by(Self, Int64) -> Self
+fn Duration::nanos(Self) -> Int
+fn Duration::negated(Self) -> Self
+fn Duration::new(Int64, Int) -> Self
+fn Duration::of_days(Int64) -> Self
+fn Duration::of_hours(Int64) -> Self
+fn Duration::of_millis(Int64) -> Self
+fn Duration::of_minutes(Int64) -> Self
+fn Duration::of_nanos(Int64) -> Self
+fn Duration::of_seconds(Int64) -> Self
+fn Duration::of_seconds_nanos(Int64, Int) -> Self
+fn Duration::plus(Self, Self) -> Self
+fn Duration::seconds(Self) -> Int64
+fn Duration::to_days(Self) -> Int64
+fn Duration::to_hours(Self) -> Int64
+fn Duration::to_human_readable(Self) -> String
+fn Duration::to_millis(Self) -> Int64
+fn Duration::to_minutes(Self) -> Int64
+fn Duration::to_nanos(Self) -> Int64
+fn Duration::to_seconds(Self) -> Int64
+fn Duration::to_string(Self) -> String
+fn Duration::zero() -> Self
+
+type Instant
+fn Instant::compare(Self, Self) -> Int
+fn Instant::equals(Self, Self) -> Bool
+fn Instant::is_after(Self, Self) -> Bool
+fn Instant::is_before(Self, Self) -> Bool
+fn Instant::minus_millis(Self, Int64) -> Self
+fn Instant::minus_nanos(Self, Int64) -> Self
+fn Instant::minus_seconds(Self, Int64) -> Self
+fn Instant::nanos(Self) -> Int
+fn Instant::new(Int64, Int) -> Self
+fn Instant::now() -> Self
+fn Instant::of_epoch_milli(Int64) -> Self
+fn Instant::of_epoch_nano(Int64) -> Self
+fn Instant::of_epoch_second(Int64) -> Self
+fn Instant::plus_millis(Self, Int64) -> Self
+fn Instant::plus_nanos(Self, Int64) -> Self
+fn Instant::plus_seconds(Self, Int64) -> Self
+fn Instant::seconds(Self) -> Int64
+fn Instant::to_epoch_milli(Self) -> Int64
+fn Instant::to_epoch_nano(Self) -> Int64
+fn Instant::to_epoch_second(Self) -> Int64
+fn Instant::to_string(Self) -> String
+fn Instant::until(Self, Self) -> Duration
+
+type LocalDate
+fn LocalDate::day(Self) -> Int
+fn LocalDate::is_after(Self, Self) -> Bool
+fn LocalDate::is_before(Self, Self) -> Bool
+fn LocalDate::month(Self) -> Int
+fn LocalDate::new(Int, Int, Int) -> Self
+fn LocalDate::now() -> Self
+fn LocalDate::of(Int, Int, Int) -> Self?
+fn LocalDate::plus_days(Self, Int) -> Self
+fn LocalDate::plus_months(Self, Int) -> Self
+fn LocalDate::plus_years(Self, Int) -> Self
+fn LocalDate::to_string(Self) -> String
+fn LocalDate::until(Self, Self) -> Int
+fn LocalDate::with_day(Self, Int) -> Self
+fn LocalDate::with_month(Self, Int) -> Self
+fn LocalDate::with_year(Self, Int) -> Self
+fn LocalDate::year(Self) -> Int
+
+type LocalDateTime
+fn LocalDateTime::date(Self) -> LocalDate
+fn LocalDateTime::day(Self) -> Int
+fn LocalDateTime::hour(Self) -> Int
+fn LocalDateTime::is_after(Self, Self) -> Bool
+fn LocalDateTime::is_before(Self, Self) -> Bool
+fn LocalDateTime::minute(Self) -> Int
+fn LocalDateTime::month(Self) -> Int
+fn LocalDateTime::nano(Self) -> Int
+fn LocalDateTime::new(LocalDate, LocalTime) -> Self
+fn LocalDateTime::now() -> Self
+fn LocalDateTime::of(Int, Int, Int, Int, Int, Int) -> Self
+fn LocalDateTime::plus_days(Self, Int) -> Self
+fn LocalDateTime::plus_hours(Self, Int) -> Self
+fn LocalDateTime::plus_minutes(Self, Int) -> Self
+fn LocalDateTime::plus_months(Self, Int) -> Self
+fn LocalDateTime::plus_nanos(Self, Int) -> Self
+fn LocalDateTime::plus_seconds(Self, Int) -> Self
+fn LocalDateTime::plus_years(Self, Int) -> Self
+fn LocalDateTime::second(Self) -> Int
+fn LocalDateTime::time(Self) -> LocalTime
+fn LocalDateTime::to_epoch_second(Self) -> Int64
+fn LocalDateTime::to_local_date(Self) -> LocalDate
+fn LocalDateTime::to_local_time(Self) -> LocalTime
+fn LocalDateTime::to_string(Self) -> String
+fn LocalDateTime::to_string_with_nano(Self) -> String
+fn LocalDateTime::with_day(Self, Int) -> Self
+fn LocalDateTime::with_hour(Self, Int) -> Self
+fn LocalDateTime::with_minute(Self, Int) -> Self
+fn LocalDateTime::with_month(Self, Int) -> Self
+fn LocalDateTime::with_nano(Self, Int) -> Self
+fn LocalDateTime::with_second(Self, Int) -> Self
+fn LocalDateTime::with_year(Self, Int) -> Self
+fn LocalDateTime::year(Self) -> Int
+
+type LocalTime
+fn LocalTime::hour(Self) -> Int
+fn LocalTime::is_after(Self, Self) -> Bool
+fn LocalTime::is_before(Self, Self) -> Bool
+fn LocalTime::minute(Self) -> Int
+fn LocalTime::nano(Self) -> Int
+fn LocalTime::new(Int, Int, Int) -> Self
+fn LocalTime::new_with_nano(Int, Int, Int, Int) -> Self
+fn LocalTime::now() -> Self
+fn LocalTime::of(Int, Int, Int) -> Self?
+fn LocalTime::of_with_nano(Int, Int, Int, Int) -> Self?
+fn LocalTime::plus_hours(Self, Int) -> Self
+fn LocalTime::plus_minutes(Self, Int) -> Self
+fn LocalTime::plus_nanos(Self, Int) -> Self
+fn LocalTime::plus_seconds(Self, Int) -> Self
+fn LocalTime::second(Self) -> Int
+fn LocalTime::to_nano_of_day(Self) -> Int64
+fn LocalTime::to_second_of_day(Self) -> Int
+fn LocalTime::to_string(Self) -> String
+fn LocalTime::to_string_with_nano(Self) -> String
+fn LocalTime::with_hour(Self, Int) -> Self
+fn LocalTime::with_minute(Self, Int) -> Self
+fn LocalTime::with_nano(Self, Int) -> Self
+fn LocalTime::with_second(Self, Int) -> Self
+
+type Period
+fn Period::abs(Self) -> Self
+fn Period::add_to_date(Self, LocalDate) -> LocalDate
+fn Period::between(LocalDate, LocalDate) -> Self
+fn Period::compare(Self, Self) -> Int
+fn Period::days(Self) -> Int
+fn Period::divided_by(Self, Int) -> Self
+fn Period::equals(Self, Self) -> Bool
+fn Period::is_greater_than(Self, Self) -> Bool
+fn Period::is_greater_than_or_equal_to(Self, Self) -> Bool
+fn Period::is_less_than(Self, Self) -> Bool
+fn Period::is_less_than_or_equal_to(Self, Self) -> Bool
+fn Period::is_negative(Self) -> Bool
+fn Period::is_positive(Self) -> Bool
+fn Period::is_zero(Self) -> Bool
+fn Period::minus(Self, Self) -> Self
+fn Period::months(Self) -> Int
+fn Period::multiplied_by(Self, Int) -> Self
+fn Period::negated(Self) -> Self
+fn Period::new(Int, Int, Int) -> Self
+fn Period::normalized(Self) -> Self
+fn Period::of_days(Int) -> Self
+fn Period::of_months(Int) -> Self
+fn Period::of_years(Int) -> Self
+fn Period::plus(Self, Self) -> Self
+fn Period::subtract_from_date(Self, LocalDate) -> LocalDate
+fn Period::to_human_readable(Self) -> String
+fn Period::to_string(Self) -> String
+fn Period::years(Self) -> Int
+fn Period::zero() -> Self
+
+type ZoneId
+fn ZoneId::aedt() -> Self
+fn ZoneId::aest() -> Self
+fn ZoneId::cdt() -> Self
+fn ZoneId::cest() -> Self
+fn ZoneId::cet() -> Self
+fn ZoneId::cst() -> Self
+fn ZoneId::cst_china() -> Self
+fn ZoneId::edt() -> Self
+fn ZoneId::est() -> Self
+fn ZoneId::get_available_zone_ids() -> Array[String]
+fn ZoneId::gmt() -> Self
+fn ZoneId::id(Self) -> String
+fn ZoneId::is_utc(Self) -> Bool
+fn ZoneId::jst() -> Self
+fn ZoneId::local_to_utc(Self, LocalDateTime) -> LocalDateTime
+fn ZoneId::mdt() -> Self
+fn ZoneId::mst() -> Self
+fn ZoneId::new(String, Int) -> Self
+fn ZoneId::of_offset_hours(Int) -> Self
+fn ZoneId::of_offset_string(String) -> Self
+fn ZoneId::offset_hours(Self) -> Int
+fn ZoneId::offset_seconds(Self) -> Int
+fn ZoneId::offset_string(Self) -> String
+fn ZoneId::pdt() -> Self
+fn ZoneId::pst() -> Self
+fn ZoneId::system_default() -> Self
+fn ZoneId::to_string(Self) -> String
+fn ZoneId::utc() -> Self
+fn ZoneId::utc_to_local(Self, LocalDateTime) -> LocalDateTime
+
+type ZonedDateTime
+fn ZonedDateTime::date(Self) -> LocalDate
+fn ZonedDateTime::date_time(Self) -> LocalDateTime
+fn ZonedDateTime::day(Self) -> Int
+fn ZonedDateTime::equals(Self, Self) -> Bool
+fn ZonedDateTime::hour(Self) -> Int
+fn ZonedDateTime::is_after(Self, Self) -> Bool
+fn ZonedDateTime::is_before(Self, Self) -> Bool
+fn ZonedDateTime::minute(Self) -> Int
+fn ZonedDateTime::month(Self) -> Int
+fn ZonedDateTime::nano(Self) -> Int
+fn ZonedDateTime::new(LocalDateTime, ZoneId) -> Self
+fn ZonedDateTime::now(ZoneId) -> Self
+fn ZonedDateTime::of(Int, Int, Int, Int, Int, Int, ZoneId) -> Self
+fn ZonedDateTime::of_instant(Instant, ZoneId) -> Self
+fn ZonedDateTime::plus_days(Self, Int) -> Self
+fn ZonedDateTime::plus_hours(Self, Int) -> Self
+fn ZonedDateTime::plus_minutes(Self, Int) -> Self
+fn ZonedDateTime::plus_months(Self, Int) -> Self
+fn ZonedDateTime::plus_nanos(Self, Int) -> Self
+fn ZonedDateTime::plus_seconds(Self, Int) -> Self
+fn ZonedDateTime::plus_years(Self, Int) -> Self
+fn ZonedDateTime::second(Self) -> Int
+fn ZonedDateTime::time(Self) -> LocalTime
+fn ZonedDateTime::to_instant(Self) -> Instant
+fn ZonedDateTime::to_string(Self) -> String
+fn ZonedDateTime::to_string_with_offset(Self) -> String
+fn ZonedDateTime::to_utc_date_time(Self) -> LocalDateTime
+fn ZonedDateTime::until(Self, Self) -> Duration
+fn ZonedDateTime::with_day(Self, Int) -> Self
+fn ZonedDateTime::with_hour(Self, Int) -> Self
+fn ZonedDateTime::with_minute(Self, Int) -> Self
+fn ZonedDateTime::with_month(Self, Int) -> Self
+fn ZonedDateTime::with_nano(Self, Int) -> Self
+fn ZonedDateTime::with_second(Self, Int) -> Self
+fn ZonedDateTime::with_year(Self, Int) -> Self
+fn ZonedDateTime::with_zone_same_instant(Self, ZoneId) -> Self
+fn ZonedDateTime::with_zone_same_local(Self, ZoneId) -> Self
+fn ZonedDateTime::year(Self) -> Int
+fn ZonedDateTime::zone(Self) -> ZoneId
+
+// Type aliases
+
+// Traits
+
