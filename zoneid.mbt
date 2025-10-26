@@ -3,7 +3,7 @@
 struct ZoneId {
   id : String
   offset_seconds : Int
-}
+} derive(Show, Eq, Hash)
 
 ///|
 /// Create a new ZoneId
@@ -134,17 +134,13 @@ pub fn ZoneId::of_offset_string(offset_str : String) -> ZoneId {
   if offset_str.length() < 6 {
     return ZoneId::utc()
   }
-  
   let sign = offset_str[0]
   let hour_str = (try? offset_str[1:3]).unwrap()
   let minute_str = (try? offset_str[4:6]).unwrap()
-  
-  let hour = try { @strconv.parse_int(hour_str.to_string()) } catch { _ => 0 }
-  let minute = try { @strconv.parse_int(minute_str.to_string()) } catch { _ => 0 }
-  
+  let hour = @strconv.parse_int(hour_str.to_string()) catch { _ => 0 }
+  let minute = @strconv.parse_int(minute_str.to_string()) catch { _ => 0 }
   let offset_seconds = hour * 3600 + minute * 60
   let final_offset = if sign == '-' { -offset_seconds } else { offset_seconds }
-  
   { id: offset_str, offset_seconds: final_offset }
 }
 
@@ -153,7 +149,10 @@ pub fn ZoneId::of_offset_string(offset_str : String) -> ZoneId {
 pub fn ZoneId::of_offset_hours(hours : Int) -> ZoneId {
   let sign = if hours < 0 { '-' } else { '+' }
   let abs_hours = hours.abs()
-  let id = sign.to_string() + (if abs_hours < 10 { "0" } else { "" }) + abs_hours.to_string() + ":00"
+  let id = sign.to_string() +
+    (if abs_hours < 10 { "0" } else { "" }) +
+    abs_hours.to_string() +
+    ":00"
   { id, offset_seconds: hours * 3600 }
 }
 
@@ -162,12 +161,18 @@ pub fn ZoneId::of_offset_hours(hours : Int) -> ZoneId {
 pub fn ZoneId::offset_string(self : ZoneId) -> String {
   let abs_offset = self.offset_seconds.abs()
   let hours = abs_offset / 3600
-  let minutes = (abs_offset % 3600) / 60
-  
+  let minutes = abs_offset % 3600 / 60
   let sign = if self.offset_seconds < 0 { '-' } else { '+' }
-  let hour_str = if hours < 10 { "0" + hours.to_string() } else { hours.to_string() }
-  let minute_str = if minutes < 10 { "0" + minutes.to_string() } else { minutes.to_string() }
-  
+  let hour_str = if hours < 10 {
+    "0" + hours.to_string()
+  } else {
+    hours.to_string()
+  }
+  let minute_str = if minutes < 10 {
+    "0" + minutes.to_string()
+  } else {
+    minutes.to_string()
+  }
   sign.to_string() + hour_str + ":" + minute_str
 }
 
@@ -179,13 +184,19 @@ pub fn ZoneId::is_utc(self : ZoneId) -> Bool {
 
 ///|
 /// Convert local time to UTC
-pub fn ZoneId::local_to_utc(self : ZoneId, local_time : LocalDateTime) -> LocalDateTime {
+pub fn ZoneId::local_to_utc(
+  self : ZoneId,
+  local_time : LocalDateTime,
+) -> LocalDateTime {
   local_time.plus_seconds(-self.offset_seconds)
 }
 
 ///|
 /// Convert UTC to local time
-pub fn ZoneId::utc_to_local(self : ZoneId, utc_time : LocalDateTime) -> LocalDateTime {
+pub fn ZoneId::utc_to_local(
+  self : ZoneId,
+  utc_time : LocalDateTime,
+) -> LocalDateTime {
   utc_time.plus_seconds(self.offset_seconds)
 }
 
@@ -214,9 +225,9 @@ pub fn ZoneId::of(zone : String) -> ZoneId {
     "AEST" => ZoneId::aest()
     "AEDT" => ZoneId::aedt()
     "UTC" | "GMT" => ZoneId::utc()
-    "America/New_York" => ZoneId::est()  // Using EST as base
-    "America/Chicago" => ZoneId::cst()    // Using CST as base
-    "America/Denver" => ZoneId::mst()     // Using MST as base
+    "America/New_York" => ZoneId::est() // Using EST as base
+    "America/Chicago" => ZoneId::cst() // Using CST as base
+    "America/Denver" => ZoneId::mst() // Using MST as base
     "America/Los_Angeles" => ZoneId::pst() // Using PST as base
     "Europe/London" => { id: "Europe/London", offset_seconds: 0 }
     "Europe/Paris" | "Europe/Berlin" | "Europe/Rome" => ZoneId::cet()
@@ -227,11 +238,12 @@ pub fn ZoneId::of(zone : String) -> ZoneId {
     "Australia/Sydney" | "Australia/Melbourne" => ZoneId::aest()
     "Pacific/Auckland" => { id: "Pacific/Auckland", offset_seconds: 12 * 3600 }
     "Pacific/Honolulu" => { id: "Pacific/Honolulu", offset_seconds: -10 * 3600 }
-    _ => if zone.starts_with("+") || zone.starts_with("-") {
-      ZoneId::of_offset_string(zone)
-    } else {
-      ZoneId::utc()
-    }
+    _ =>
+      if zone.starts_with("+") || zone.starts_with("-") {
+        ZoneId::of_offset_string(zone)
+      } else {
+        ZoneId::utc()
+      }
   }
 }
 
@@ -240,12 +252,10 @@ pub fn ZoneId::of(zone : String) -> ZoneId {
 /// 懒得写
 pub fn ZoneId::get_available_zone_ids() -> Array[String] {
   [
-    "UTC", "GMT", 
-    "America/New_York", "America/Chicago", "America/Denver", "America/Los_Angeles",
-    "Europe/London", "Europe/Paris", "Europe/Berlin", "Europe/Rome",
-    "Asia/Tokyo", "Asia/Shanghai", "Asia/Kolkata", "Asia/Dubai",
-    "Australia/Sydney", "Australia/Melbourne",
-    "Pacific/Auckland", "Pacific/Honolulu"
+    "UTC", "GMT", "America/New_York", "America/Chicago", "America/Denver", "America/Los_Angeles",
+    "Europe/London", "Europe/Paris", "Europe/Berlin", "Europe/Rome", "Asia/Tokyo",
+    "Asia/Shanghai", "Asia/Kolkata", "Asia/Dubai", "Australia/Sydney", "Australia/Melbourne",
+    "Pacific/Auckland", "Pacific/Honolulu",
   ]
 }
 

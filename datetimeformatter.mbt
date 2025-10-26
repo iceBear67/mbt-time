@@ -2,7 +2,7 @@
 /// DateTimeFormatter provides formatting and parsing capabilities for dates and times
 struct DateTimeFormatter {
   pattern : String
-}
+} derive(Show,Eq,Hash)
 
 ///|
 /// Create a new DateTimeFormatter

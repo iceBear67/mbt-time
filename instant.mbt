@@ -3,7 +3,7 @@
 struct Instant {
   seconds : Int64
   nanos : Int
-}
+} derive(Show,Eq,Hash)
 
 ///|
 /// Create a new Instant

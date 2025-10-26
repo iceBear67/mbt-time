@@ -4,7 +4,7 @@ struct Period {
   years : Int
   months : Int
   days : Int
-}
+}derive(Show,Eq,Hash)
 
 ///|
 /// Create a new Period

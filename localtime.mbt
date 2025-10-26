@@ -5,7 +5,7 @@ struct LocalTime {
   minute : Int
   second : Int
   nano : Int
-}
+} derive(Show,Eq,Hash)
 
 ///|
 /// Create a new LocalTime

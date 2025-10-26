@@ -3,7 +3,7 @@
 struct ZonedDateTime {
   date_time : LocalDateTime
   zone : ZoneId
-}
+} derive(Show,Eq,Hash)
 
 ///|
 /// Create a new ZonedDateTime

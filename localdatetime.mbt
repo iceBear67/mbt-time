@@ -3,7 +3,7 @@
 struct LocalDateTime {
   date : LocalDate
   time : LocalTime
-}
+} derive(Show,Eq,Hash)
 
 ///|
 /// Create a new LocalDateTime

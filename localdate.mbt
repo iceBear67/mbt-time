@@ -4,7 +4,7 @@ struct LocalDate {
   year : Int
   month : Int
   day : Int
-}
+} derive(Show,Eq,Hash)
 
 ///|
 /// Create a new LocalDate
